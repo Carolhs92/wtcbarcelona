@@ -29,7 +29,7 @@
   top: 32.8rem;
   left: 5rem;
   z-index: 10;
-  color: #FFFFFF;
+  color: #ffffff;
 }
 .mdlherodesktop .bloquetitulo h1 {
   font-size: 6.4rem;
@@ -48,7 +48,7 @@
   z-index: 10;
   max-width: 38rem;
   text-align: right;
-  color: #FFFFFF;
+  color: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -65,7 +65,7 @@
   justify-content: center;
   width: 18.3rem;
   height: 4.4rem;
-  background-color: #0F285C;
+  background-color: #0f285c;
   border-radius: 0.4rem;
   text-decoration: none;
   overflow: hidden;
@@ -83,7 +83,7 @@
   display: block;
   font-size: 1.4rem;
   font-weight: 600;
-  color: #FFFFFF;
+  color: #ffffff;
   line-height: 4.4rem;
   height: 4.4rem;
   width: 100%;

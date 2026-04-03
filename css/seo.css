@@ -22,6 +22,8 @@
   width: 100%;
   height: 100%;
   z-index: 5;
+  transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 1s ease;
+  transform-origin: center center;
 }
 .mdlseodesktop .capablanca-animada .grafico-mascara img {
   width: 100%;
@@ -33,6 +35,7 @@
   left: 5rem;
   width: 57.4rem;
   z-index: 10;
+  transition: opacity 0.6s ease;
 }
 .mdlseodesktop .contenedor-info-seo .textos {
   display: flex;
@@ -53,4 +56,101 @@
   font-size: 3.2rem;
   color: #0f285c;
   margin: 0;
+}
+.mdlseodesktop .contenido-revelado {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  padding-left: 15rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease 0.5s;
+}
+.mdlseodesktop .contenido-revelado .bloque-texto-mar {
+  color: #ffffff;
+  width: 100%;
+}
+.mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar {
+  display: flex;
+  align-items: flex-start;
+  gap: 4rem;
+  margin-bottom: 5rem;
+  justify-content: center;
+  flex-direction: row;
+}
+.mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .highlight {
+  font-family: "Graphik", sans-serif;
+  font-size: 6.4rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.1;
+}
+.mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .main-text {
+  font-family: "Graphik", sans-serif;
+  font-size: 6.4rem;
+  font-weight: 300;
+  margin: 0;
+  line-height: 1.2;
+}
+.mdlseodesktop .contenido-revelado .bloque-texto-mar .descripcion-mar {
+  font-family: "Graphik", sans-serif;
+  font-size: 2.5rem;
+  line-height: 1.5;
+  margin-bottom: 6rem;
+  font-weight: 300;
+  opacity: 0.9;
+}
+.mdlseodesktop .contenido-revelado .bloque-texto-mar .botonsolicitar-blanco {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  color: #0f285c;
+  width: 18.3rem;
+  height: 4.4rem;
+  border-radius: 0.4rem;
+  text-decoration: none;
+  overflow: hidden;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+.mdlseodesktop .contenido-revelado .bloque-texto-mar .botonsolicitar-blanco .contenedor-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 4.4rem;
+  transition: transform 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.mdlseodesktop .contenido-revelado .bloque-texto-mar .botonsolicitar-blanco .contenedor-texto span {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 4.4rem;
+  height: 4.4rem;
+  width: 100%;
+  text-align: center;
+  text-transform: uppercase;
+}
+.mdlseodesktop .contenido-revelado .bloque-texto-mar .botonsolicitar-blanco:hover {
+  background-color: #2862dc;
+  color: #ffffff;
+}
+.mdlseodesktop .contenido-revelado .bloque-texto-mar .botonsolicitar-blanco:hover .contenedor-texto {
+  transform: translateY(-4.4rem);
+}
+.mdlseodesktop.is-animated .capablanca-animada {
+  transform: scale(10);
+  opacity: 0;
+}
+.mdlseodesktop.is-animated .contenedor-info-seo {
+  opacity: 0;
+}
+.mdlseodesktop.is-animated .contenido-revelado {
+  opacity: 1;
+  pointer-events: auto;
 }

@@ -3,8 +3,6 @@
 .mdlseodesktop {
   position: relative;
   width: 100%;
-  // Importante: El módulo entero debe medir lo suficiente para que 636px tenga sentido.
-  // Si el módulo mide 850px (como el Hero), 636px lo sitúa en la parte inferior.
   height: 100vh;
   overflow: hidden;
 
@@ -27,6 +25,11 @@
     width: 100%;
     height: 100%;
     z-index: 5;
+    // Afegim transició per a l'animació
+    transition:
+      transform 1.5s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 1s ease;
+    transform-origin: center center;
 
     .grafico-mascara {
       img {
@@ -36,22 +39,18 @@
     }
   }
 
-  // BLOQUE DE TEXTO [Valores exactos de la captura]
   .contenedor-info-seo {
     position: absolute;
-    // 636px arriba según Disposición en tu imagen
     top: 63.6rem;
-    // 50px izquierda según Disposición en tu imagen
     left: 5rem;
-    // 574px ancho fijo según Disposición en tu imagen
     width: 57.4rem;
     z-index: 10;
-    // Quitamos el transform: translateY(-50%) porque Figma da la coordenada fija
+    // Transició perquè desaparegui suaument
+    transition: opacity 0.6s ease;
 
     .textos {
       display: flex;
       flex-direction: column;
-      // 20px de espacio entre los dos textos según Disposición
       gap: 2rem;
 
       .wtc-title {
@@ -70,6 +69,124 @@
         color: #0f285c;
         margin: 0;
       }
+    }
+  }
+
+  // --- NOU: ESTIL DEL TEXT SOBRE EL MAR ---
+  .contenido-revelado {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 15;
+    display: flex;
+    align-items: center; // Centrado vertical relativo a la sección
+    padding-left: 15rem; // Ajusta según el aire que quieras dar a la izquierda
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease 0.5s;
+
+    .bloque-texto-mar {
+      color: #ffffff;
+      width: 100%;
+
+      .titular-mar {
+        display: flex;
+        align-items: flex-start;
+        gap: 4rem;
+        margin-bottom: 5rem;
+        justify-content: center;
+        flex-direction: row;
+
+        .highlight {
+          font-family: "Graphik", sans-serif; // O la que uses para negritas
+          .fs(64);
+          font-weight: 700;
+          margin: 0;
+          line-height: 1.1;
+        }
+
+        .main-text {
+          font-family: "Graphik", sans-serif;
+          .fs(64);
+          font-weight: 300; // Más fino para el resto, como en el diseño
+          margin: 0;
+          line-height: 1.2;
+        }
+      }
+
+      .descripcion-mar {
+        font-family: "Graphik", sans-serif;
+        .fs(25);
+        line-height: 1.5;
+        margin-bottom: 6rem;
+        font-weight: 300;
+        opacity: 0.9;
+      }
+
+      .botonsolicitar-blanco {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #ffffff;
+        color: #0f285c;
+        width: 18.3rem;
+        height: 4.4rem;
+        border-radius: 0.4rem;
+        text-decoration: none;
+        overflow: hidden; // CRUCIAL: Recorta todo lo que se salga del botón
+        transition: background-color 0.3s ease;
+        cursor: pointer;
+
+        .contenedor-texto {
+          display: flex;
+          flex-direction: column; // Apila los textos
+          align-items: center;
+          height: 4.4rem; // LA CLAVE: Misma altura del botón para el recorte
+          transition: transform 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+
+          span {
+            display: block;
+            .fs(14); //
+            font-weight: 600;
+            // Centramos el texto dentro del span
+            line-height: 4.4rem;
+            height: 4.4rem; // Cada span mide el total del botón
+            width: 100%;
+            text-align: center;
+            text-transform: uppercase; //
+          }
+        }
+
+        // --- EFECTO AL PASAR EL RATÓN (ENTRAR) ---
+        &:hover {
+          background-color: lighten(@blauprofund, 30%);
+          color: #ffffff;
+
+          .contenedor-texto {
+            // Sube el contenedor. El primer span desaparece por arriba, el segundo entra por abajo
+            transform: translateY(
+              -4.4rem
+            ); // Subimos la altura exacta de un span
+          }
+        }
+      }
+    }
+  }
+
+  // --- LÒGICA D'ANIMACIÓ AL FINAL DEL SCROLL ---
+  &.is-animated {
+    .capablanca-animada {
+      transform: scale(10); // Agranda el fons
+      opacity: 0; // El fa desaparèixer
+    }
+    .contenedor-info-seo {
+      opacity: 0; // Amaga el text blau
+    }
+    .contenido-revelado {
+      opacity: 1; // Mostra el text blanc
+      pointer-events: auto; // Activa el botó
     }
   }
 }
