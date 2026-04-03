@@ -1,0 +1,133 @@
+.mdlherodesktop {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background-color: #000;
+}
+.mdlherodesktop .swiper {
+  width: 100%;
+  height: 100%;
+}
+.mdlherodesktop .swiper-slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.mdlherodesktop .swiper-slide img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+.mdlherodesktop .bloquetitulo {
+  position: absolute;
+  top: 32.8rem;
+  left: 5rem;
+  z-index: 10;
+  color: #FFFFFF;
+}
+.mdlherodesktop .bloquetitulo h1 {
+  font-size: 6.4rem;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+}
+.mdlherodesktop .bloquetitulo h1 strong {
+  display: block;
+  font-weight: 700;
+}
+.mdlherodesktop .bloquecalltoaction {
+  position: absolute;
+  bottom: 8rem;
+  right: 20rem;
+  z-index: 10;
+  max-width: 38rem;
+  text-align: right;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+}
+.mdlherodesktop .bloquecalltoaction p {
+  font-size: 1.8rem;
+  line-height: 1.4;
+  margin: 0 0 2.5rem 0;
+}
+.mdlherodesktop .bloquecalltoaction .botonsolicitar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18.3rem;
+  height: 4.4rem;
+  background-color: #0F285C;
+  border-radius: 0.4rem;
+  text-decoration: none;
+  overflow: hidden;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+.mdlherodesktop .bloquecalltoaction .botonsolicitar .contenedor-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 4.4rem;
+  transition: transform 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.mdlherodesktop .bloquecalltoaction .botonsolicitar .contenedor-texto span {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 4.4rem;
+  height: 4.4rem;
+  width: 100%;
+  text-align: center;
+  text-transform: uppercase;
+}
+.mdlherodesktop .bloquecalltoaction .botonsolicitar:hover {
+  background-color: #2862dc;
+}
+.mdlherodesktop .bloquecalltoaction .botonsolicitar:hover .contenedor-texto {
+  transform: translateY(-4.4rem);
+}
+.mdlherodesktop .flechasnavegacion {
+  position: absolute;
+  bottom: 8rem;
+  left: 5rem;
+  z-index: 10;
+  display: flex;
+  gap: 1rem;
+}
+.mdlherodesktop .flechasnavegacion .swiper-button-prev,
+.mdlherodesktop .flechasnavegacion .swiper-button-next {
+  position: static;
+  width: 4rem;
+  height: 4rem;
+  background-color: rgba(255, 255, 255, 0.2);
+  margin: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.6rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.mdlherodesktop .flechasnavegacion .swiper-button-prev::after,
+.mdlherodesktop .flechasnavegacion .swiper-button-next::after {
+  display: none;
+}
+.mdlherodesktop .flechasnavegacion .swiper-button-prev:hover,
+.mdlherodesktop .flechasnavegacion .swiper-button-next:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+.mdlherodesktop .flechasnavegacion .swiper-button-prev {
+  background-image: url("../img/arrowLeft.svg");
+}
+.mdlherodesktop .flechasnavegacion .swiper-button-next {
+  background-image: url("../img/arrowRight.svg");
+}

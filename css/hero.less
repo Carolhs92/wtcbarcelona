@@ -1,0 +1,158 @@
+@import "funciones.less";
+
+// 2. MÓDULO HERO (CUMPLE TODAS LAS NORMAS)
+.mdlherodesktop {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background-color: #000;
+
+  .swiper {
+    width: 100%;
+    height: 100%;
+  }
+
+  .swiper-slide {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover; // Respeta el aspect ratio de Figma
+      z-index: 1; // Imagen al fondo
+    }
+  }
+
+  // Título Principal (Izquierda)
+  .bloquetitulo {
+    position: absolute;
+    top: 32.8rem; // 328px en Figma
+    left: 5rem; // 50px en Figma
+    z-index: 10; // Por delante de la imagen
+    color: @colorblanco;
+
+    h1 {
+      .fs(64); // 64px
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 0;
+
+      strong {
+        display: block;
+        font-weight: 700; // Peso para "vora el mar"
+      }
+    }
+  }
+
+  // Bloque CTA y Texto (Derecha inferior)
+  .bloquecalltoaction {
+    position: absolute;
+    bottom: 8rem;
+    right: 20rem;
+    z-index: 10;
+    max-width: 38rem;
+    text-align: right;
+    color: @colorblanco;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.3rem;
+
+    p {
+      .fs(18);
+      line-height: 1.4;
+      margin: 0 0 2.5rem 0;
+    }
+    .botonsolicitar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18.3rem;
+      height: 4.4rem;
+      background-color: @blauprofund;
+      border-radius: 0.4rem;
+      text-decoration: none;
+      overflow: hidden; // CRUCIAL: Recorta todo lo que se salga del botón
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+
+      .contenedor-texto {
+        display: flex;
+        flex-direction: column; // Apila los textos
+        align-items: center;
+        height: 4.4rem; // LA CLAVE: Misma altura del botón para el recorte
+        transition: transform 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+
+        span {
+          display: block;
+          .fs(14); //
+          font-weight: 600;
+          color: @colorblanco;
+          // Centramos el texto dentro del span
+          line-height: 4.4rem;
+          height: 4.4rem; // Cada span mide el total del botón
+          width: 100%;
+          text-align: center;
+          text-transform: uppercase; //
+        }
+      }
+
+      // --- EFECTO AL PASAR EL RATÓN (ENTRAR) ---
+      &:hover {
+        background-color: lighten(@blauprofund, 30%);
+
+        .contenedor-texto {
+          // Sube el contenedor. El primer span desaparece por arriba, el segundo entra por abajo
+          transform: translateY(-4.4rem); // Subimos la altura exacta de un span
+        }
+      }
+    }
+  }
+
+  // Navegación (Izquierda inferior)
+  .flechasnavegacion {
+    position: absolute;
+    bottom: 8rem;
+    left: 5rem;
+    z-index: 10;
+    display: flex;
+    gap: 1rem;
+
+    .swiper-button-prev,
+    .swiper-button-next {
+      position: static; // Reset de la librería
+      width: 4rem;
+      height: 4rem;
+      background-color: rgba(255, 255, 255, 0.2);
+      margin: 0;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 1.6rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+
+      &::after {
+        display: none; // Quita la flecha por defecto
+      }
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.4);
+      }
+    }
+
+    .swiper-button-prev {
+      background-image: url("../img/arrowLeft.svg");
+    }
+
+    .swiper-button-next {
+      background-image: url("../img/arrowRight.svg");
+    }
+  }
+}
