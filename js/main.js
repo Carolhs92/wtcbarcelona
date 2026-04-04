@@ -1,52 +1,73 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // --- HERO SWIPER ---
+  const heroSection = document.querySelector(".mdlherodesktop");
+  if (heroSection) {
+    const swiperContainer = heroSection.querySelector(".swiper");
+    new Swiper(swiperContainer, {
+      loop: true,
+      speed: 800,
+      autoplay: { delay: 5000, disableOnInteraction: false },
+      navigation: {
+        nextEl: heroSection.querySelector(".swiper-button-next"),
+        prevEl: heroSection.querySelector(".swiper-button-prev"),
+      },
+    });
+  }
+
+  // --- SEO SCROLLYTELLING ---
   const seoSection = document.querySelector(".mdlseodesktop");
   let animacionIniciada = false;
 
-  window.addEventListener("scroll", () => {
-    // Calculamos si el usuario ha llegado al final de la página
-    const scrollH = document.documentElement.scrollHeight;
-    const scrollPos = window.innerHeight + window.scrollY;
+  if (seoSection) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !animacionIniciada) {
+            seoSection.classList.add("is-animated");
+            animacionIniciada = true;
+          }
+        });
+      },
+      { threshold: 0.1 },
+    );
 
-    // Si el usuario llega al final (con un margen de 5px)
-    if (!animacionIniciada && scrollH - scrollPos <= 5) {
-      if (seoSection) {
-        seoSection.classList.add("is-animated");
-        animacionIniciada = true;
+    observer.observe(seoSection);
 
-        // Si es móvil, arrancar la lógica de las frases y la barra
-        if (window.innerWidth <= 768) {
-          iniciarSecuenciaFrases();
-        }
+    window.addEventListener("scroll", () => {
+      if (window.innerWidth <= 768 && animacionIniciada) {
+        const rect = seoSection.getBoundingClientRect();
+        const totalHeight = seoSection.offsetHeight;
+        const viewportHeight = window.innerHeight;
+
+        // Calculamos el progreso del scroll dentro de la sección
+        // rect.top va de 0 (cuando llega al top) a -(totalHeight - viewportHeight)
+        let progress = -rect.top / (totalHeight - viewportHeight);
+        progress = Math.max(0, Math.min(1, progress));
+
+        updateScrollytelling(progress);
       }
-    }
-  });
+    });
+  }
 
-  function iniciarSecuenciaFrases() {
-    const frases = document.querySelectorAll(".frases-wrapper .main-text");
-    const barra = document.querySelector(".progress-bar");
-    let indiceActual = 0;
-    const tiempoPorFrase = 2500;
+  function updateScrollytelling(progress) {
+    const bar = document.querySelector(".progress-bar");
+    const phrases = document.querySelectorAll(".frases-wrapper .main-text");
 
-    function cambiarFrase() {
-      if (indiceActual < frases.length) {
-        frases.forEach((f) => f.classList.remove("active"));
-        frases[indiceActual].classList.add("active");
-
-        if (barra) {
-          barra.style.transition = "none";
-          barra.style.width = "0%";
-          setTimeout(() => {
-            barra.style.transition = `width ${tiempoPorFrase}ms linear`;
-            barra.style.width = "100%";
-          }, 50);
-        }
-
-        indiceActual++;
-        setTimeout(cambiarFrase, tiempoPorFrase + 100);
-      }
+    if (bar) {
+      bar.style.width = `${progress * 100}%`;
     }
 
-    // Pequeño delay para que la explosión de la máscara ocurra primero
-    setTimeout(cambiarFrase, 1200);
+    if (phrases.length > 0) {
+      const phraseIndex = Math.floor(progress * phrases.length);
+      const safeIndex = Math.min(phrases.length - 1, phraseIndex);
+
+      phrases.forEach((p, idx) => {
+        if (idx === safeIndex) {
+          p.classList.add("active");
+        } else {
+          p.classList.remove("active");
+        }
+      });
+    }
   }
 });

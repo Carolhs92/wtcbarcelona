@@ -6,6 +6,25 @@
   height: 100vh;
   overflow: hidden;
 
+  // NUEVO: Sticky wrapper para el contenido
+  .sticky-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (max-width: 768px) {
+    height: 300vh; // Espacio extra para scroll
+    overflow: visible;
+
+    .sticky-wrapper {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+  }
+
   .videofonspropio {
     position: absolute;
     top: 0;
@@ -179,10 +198,12 @@
 
             @media (max-width: 768px) {
               display: block;
-              width: 12rem;
+              width: 100%; // Cambiado a 100% o un ancho mayor para visibilidad
+              max-width: 25rem;
               height: 2px;
               background: rgba(255, 255, 255, 0.3);
-              margin: 2rem 0;
+              margin: 3rem auto;
+              overflow: hidden;
 
               .progress-bar {
                 width: 0%;
@@ -246,7 +267,8 @@
               }
 
               &:hover {
-                background-color: #e6e6e6;
+                color: #fff;
+                background-color: #1e4db2;
                 .contenedor-texto {
                   transform: translateY(-4.4rem);
                 }
