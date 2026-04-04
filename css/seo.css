@@ -9,7 +9,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
   z-index: 1;
 }
 .mdlseodesktop .videofonspropio video {
@@ -25,9 +25,14 @@
   transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 1s ease;
   transform-origin: center center;
 }
+.mdlseodesktop .capablanca-animada .grafico-mascara {
+  width: 100%;
+  height: 100%;
+}
 .mdlseodesktop .capablanca-animada .grafico-mascara img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
 }
 .mdlseodesktop .contenedor-info-seo {
   position: absolute;
@@ -36,6 +41,13 @@
   width: 57.4rem;
   z-index: 10;
   transition: opacity 0.6s ease;
+}
+@media (max-width: 768px) {
+  .mdlseodesktop .contenedor-info-seo {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
 }
 .mdlseodesktop .contenedor-info-seo .textos {
   display: flex;
@@ -71,6 +83,13 @@
   pointer-events: none;
   transition: opacity 0.8s ease 0.5s;
 }
+@media (max-width: 768px) {
+  .mdlseodesktop .contenido-revelado {
+    padding-left: 0;
+    justify-content: center;
+    text-align: center;
+  }
+}
 .mdlseodesktop .contenido-revelado .bloque-texto-mar {
   color: #ffffff;
   width: 100%;
@@ -83,6 +102,14 @@
   justify-content: center;
   flex-direction: row;
 }
+@media (max-width: 768px) {
+  .mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+}
 .mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .highlight {
   font-family: "Graphik", sans-serif;
   font-size: 6.4rem;
@@ -90,14 +117,75 @@
   margin: 0;
   line-height: 1.1;
 }
-.mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .main-text {
+@media (max-width: 768px) {
+  .mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .highlight {
+    font-size: 4.5rem;
+  }
+}
+.mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .frases-column {
+  width: 100%;
+}
+@media (max-width: 768px) {
+  .mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .frases-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+.mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .frases-column .frases-wrapper {
+  position: relative;
+}
+@media (max-width: 768px) {
+  .mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .frases-column .frases-wrapper {
+    min-height: 8rem;
+    width: 100%;
+  }
+}
+.mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .frases-column .frases-wrapper .main-text {
   font-family: "Graphik", sans-serif;
   font-size: 6.4rem;
   font-weight: 300;
   margin: 0;
   line-height: 1.2;
 }
-.mdlseodesktop .contenido-revelado .bloque-texto-mar .descripcion-mar {
+@media (max-width: 768px) {
+  .mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .frases-column .frases-wrapper .main-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    font-size: 3.2rem;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .frases-column .frases-wrapper .main-text.active {
+    opacity: 1;
+    position: relative;
+  }
+}
+.mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .frases-column .progress-container {
+  display: none;
+}
+@media (max-width: 768px) {
+  .mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .frases-column .progress-container {
+    display: block;
+    width: 12rem;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.3);
+    margin: 2rem 0;
+  }
+  .mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .frases-column .progress-container .progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #fff;
+  }
+}
+@media (max-width: 768px) {
+  .mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .frases-column .info-adicional-movil {
+    margin-top: 2rem;
+  }
+}
+.mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .frases-column .info-adicional-movil .descripcion-mar {
   font-family: "Graphik", sans-serif;
   font-size: 2.5rem;
   line-height: 1.5;
@@ -105,7 +193,14 @@
   font-weight: 300;
   opacity: 0.9;
 }
-.mdlseodesktop .contenido-revelado .bloque-texto-mar .botonsolicitar-blanco {
+@media (max-width: 768px) {
+  .mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .frases-column .info-adicional-movil .descripcion-mar {
+    font-size: 1.8rem;
+    margin-bottom: 3rem;
+    padding: 0 2.5rem;
+  }
+}
+.mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .frases-column .info-adicional-movil .botonsolicitar-blanco {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -119,14 +214,14 @@
   transition: background-color 0.3s ease;
   cursor: pointer;
 }
-.mdlseodesktop .contenido-revelado .bloque-texto-mar .botonsolicitar-blanco .contenedor-texto {
+.mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .frases-column .info-adicional-movil .botonsolicitar-blanco .contenedor-texto {
   display: flex;
   flex-direction: column;
   align-items: center;
   height: 4.4rem;
   transition: transform 0.4s cubic-bezier(0.6, 0, 0.2, 1);
 }
-.mdlseodesktop .contenido-revelado .bloque-texto-mar .botonsolicitar-blanco .contenedor-texto span {
+.mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .frases-column .info-adicional-movil .botonsolicitar-blanco .contenedor-texto span {
   display: block;
   font-size: 1.4rem;
   font-weight: 600;
@@ -136,11 +231,10 @@
   text-align: center;
   text-transform: uppercase;
 }
-.mdlseodesktop .contenido-revelado .bloque-texto-mar .botonsolicitar-blanco:hover {
-  background-color: #2862dc;
-  color: #ffffff;
+.mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .frases-column .info-adicional-movil .botonsolicitar-blanco:hover {
+  background-color: #e6e6e6;
 }
-.mdlseodesktop .contenido-revelado .bloque-texto-mar .botonsolicitar-blanco:hover .contenedor-texto {
+.mdlseodesktop .contenido-revelado .bloque-texto-mar .titular-mar .frases-column .info-adicional-movil .botonsolicitar-blanco:hover .contenedor-texto {
   transform: translateY(-4.4rem);
 }
 .mdlseodesktop.is-animated .capablanca-animada {
@@ -149,6 +243,7 @@
 }
 .mdlseodesktop.is-animated .contenedor-info-seo {
   opacity: 0;
+  display: none;
 }
 .mdlseodesktop.is-animated .contenido-revelado {
   opacity: 1;

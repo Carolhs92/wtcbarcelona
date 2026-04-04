@@ -11,8 +11,9 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: auto;
+    height: 100%;
     z-index: 1;
+
     video {
       width: 100%;
       height: 100%;
@@ -25,16 +26,19 @@
     width: 100%;
     height: 100%;
     z-index: 5;
-    // Afegim transició per a l'animació
     transition:
       transform 1.5s cubic-bezier(0.4, 0, 0.2, 1),
       opacity 1s ease;
     transform-origin: center center;
 
     .grafico-mascara {
+      width: 100%;
+      height: 100%;
+
       img {
         width: 100%;
-        height: auto;
+        height: 100%;
+        object-fit: cover;
       }
     }
   }
@@ -45,8 +49,14 @@
     left: 5rem;
     width: 57.4rem;
     z-index: 10;
-    // Transició perquè desaparegui suaument
     transition: opacity 0.6s ease;
+
+    // --- OCULTAR EN MÓVIL ---
+    @media (max-width: 768px) {
+      display: none !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+    }
 
     .textos {
       display: flex;
@@ -72,7 +82,6 @@
     }
   }
 
-  // --- NOU: ESTIL DEL TEXT SOBRE EL MAR ---
   .contenido-revelado {
     position: absolute;
     top: 0;
@@ -81,11 +90,17 @@
     height: 100%;
     z-index: 15;
     display: flex;
-    align-items: center; // Centrado vertical relativo a la sección
-    padding-left: 15rem; // Ajusta según el aire que quieras dar a la izquierda
+    align-items: center;
+    padding-left: 15rem;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.8s ease 0.5s;
+
+    @media (max-width: 768px) {
+      padding-left: 0;
+      justify-content: center;
+      text-align: center;
+    }
 
     .bloque-texto-mar {
       color: #ffffff;
@@ -99,94 +114,164 @@
         justify-content: center;
         flex-direction: row;
 
+        @media (max-width: 768px) {
+          flex-direction: column;
+          align-items: center;
+          gap: 2rem;
+          margin-bottom: 2rem;
+        }
+
         .highlight {
-          font-family: "Graphik", sans-serif; // O la que uses para negritas
+          font-family: "Graphik", sans-serif;
           .fs(64);
           font-weight: 700;
           margin: 0;
           line-height: 1.1;
-        }
 
-        .main-text {
-          font-family: "Graphik", sans-serif;
-          .fs(64);
-          font-weight: 300; // Más fino para el resto, como en el diseño
-          margin: 0;
-          line-height: 1.2;
-        }
-      }
-
-      .descripcion-mar {
-        font-family: "Graphik", sans-serif;
-        .fs(25);
-        line-height: 1.5;
-        margin-bottom: 6rem;
-        font-weight: 300;
-        opacity: 0.9;
-      }
-
-      .botonsolicitar-blanco {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background-color: #ffffff;
-        color: #0f285c;
-        width: 18.3rem;
-        height: 4.4rem;
-        border-radius: 0.4rem;
-        text-decoration: none;
-        overflow: hidden; // CRUCIAL: Recorta todo lo que se salga del botón
-        transition: background-color 0.3s ease;
-        cursor: pointer;
-
-        .contenedor-texto {
-          display: flex;
-          flex-direction: column; // Apila los textos
-          align-items: center;
-          height: 4.4rem; // LA CLAVE: Misma altura del botón para el recorte
-          transition: transform 0.4s cubic-bezier(0.6, 0, 0.2, 1);
-
-          span {
-            display: block;
-            .fs(14); //
-            font-weight: 600;
-            // Centramos el texto dentro del span
-            line-height: 4.4rem;
-            height: 4.4rem; // Cada span mide el total del botón
-            width: 100%;
-            text-align: center;
-            text-transform: uppercase; //
+          @media (max-width: 768px) {
+            .fs(45);
           }
         }
 
-        // --- EFECTO AL PASAR EL RATÓN (ENTRAR) ---
-        &:hover {
-          background-color: lighten(@blauprofund, 30%);
-          color: #ffffff;
+        .frases-column {
+          width: 100%;
 
-          .contenedor-texto {
-            // Sube el contenedor. El primer span desaparece por arriba, el segundo entra por abajo
-            transform: translateY(
-              -4.4rem
-            ); // Subimos la altura exacta de un span
+          @media (max-width: 768px) {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+          }
+
+          .frases-wrapper {
+            position: relative;
+
+            @media (max-width: 768px) {
+              min-height: 8rem;
+              width: 100%;
+            }
+
+            .main-text {
+              font-family: "Graphik", sans-serif;
+              .fs(64);
+              font-weight: 300;
+              margin: 0;
+              line-height: 1.2;
+
+              @media (max-width: 768px) {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                .fs(32);
+                opacity: 0;
+                transition: opacity 0.5s ease;
+
+                &.active {
+                  opacity: 1;
+                  position: relative;
+                }
+              }
+            }
+          }
+
+          .progress-container {
+            display: none;
+
+            @media (max-width: 768px) {
+              display: block;
+              width: 12rem;
+              height: 2px;
+              background: rgba(255, 255, 255, 0.3);
+              margin: 2rem 0;
+
+              .progress-bar {
+                width: 0%;
+                height: 100%;
+                background: #fff;
+              }
+            }
+          }
+
+          .info-adicional-movil {
+            @media (max-width: 768px) {
+              margin-top: 2rem;
+            }
+
+            .descripcion-mar {
+              font-family: "Graphik", sans-serif;
+              .fs(25);
+              line-height: 1.5;
+              margin-bottom: 6rem;
+              font-weight: 300;
+              opacity: 0.9;
+
+              @media (max-width: 768px) {
+                .fs(18);
+                margin-bottom: 3rem;
+                padding: 0 2.5rem;
+              }
+            }
+
+            .botonsolicitar-blanco {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              background-color: #ffffff;
+              color: #0f285c;
+              width: 18.3rem;
+              height: 4.4rem;
+              border-radius: 0.4rem;
+              text-decoration: none;
+              overflow: hidden;
+              transition: background-color 0.3s ease;
+              cursor: pointer;
+
+              .contenedor-texto {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                height: 4.4rem;
+                transition: transform 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+
+                span {
+                  display: block;
+                  .fs(14);
+                  font-weight: 600;
+                  line-height: 4.4rem;
+                  height: 4.4rem;
+                  width: 100%;
+                  text-align: center;
+                  text-transform: uppercase;
+                }
+              }
+
+              &:hover {
+                background-color: #e6e6e6;
+                .contenedor-texto {
+                  transform: translateY(-4.4rem);
+                }
+              }
+            }
           }
         }
       }
     }
   }
 
-  // --- LÒGICA D'ANIMACIÓ AL FINAL DEL SCROLL ---
   &.is-animated {
     .capablanca-animada {
-      transform: scale(10); // Agranda el fons
-      opacity: 0; // El fa desaparèixer
+      transform: scale(10);
+      opacity: 0;
     }
+
     .contenedor-info-seo {
-      opacity: 0; // Amaga el text blau
+      opacity: 0;
+      display: none;
     }
+
     .contenido-revelado {
-      opacity: 1; // Mostra el text blanc
-      pointer-events: auto; // Activa el botó
+      opacity: 1;
+      pointer-events: auto;
     }
   }
 }
