@@ -6,18 +6,17 @@
   height: 100vh;
   overflow: hidden;
 
-  // NUEVO: Sticky wrapper para el contenido
-  .sticky-wrapper {
+  .stickywrapper {
     position: relative;
     width: 100%;
     height: 100%;
   }
 
   @media (max-width: 768px) {
-    height: 300vh; // Espacio extra para scroll
+    height: 300vh;
     overflow: visible;
 
-    .sticky-wrapper {
+    .stickywrapper {
       position: sticky;
       top: 0;
       height: 100vh;
@@ -40,20 +39,17 @@
     }
   }
 
-  .capablanca-animada {
+  .capablancaanimada {
     position: absolute;
     width: 100%;
     height: 100%;
     z-index: 5;
-    transition:
-      transform 1.5s cubic-bezier(0.4, 0, 0.2, 1),
-      opacity 1s ease;
+    transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 1s ease;
     transform-origin: center center;
 
-    .grafico-mascara {
+    .graficomascara {
       width: 100%;
       height: 100%;
-
       img {
         width: 100%;
         height: 100%;
@@ -62,7 +58,7 @@
     }
   }
 
-  .contenedor-info-seo {
+  .contenedorinfoseo {
     position: absolute;
     top: 63.6rem;
     left: 5rem;
@@ -70,11 +66,22 @@
     z-index: 10;
     transition: opacity 0.6s ease;
 
-    // --- OCULTAR EN MÓVIL ---
     @media (max-width: 768px) {
-      display: none !important;
-      opacity: 0 !important;
-      visibility: hidden !important;
+      top: auto;
+      bottom: 5rem;
+      left: 2.5rem;
+      right: auto;
+      transform: none;
+      width: ~"calc(100% - 5rem)";
+      text-align: left;
+      visibility: visible;
+      opacity: 1;
+      display: block;
+
+      .textos {
+        align-items: flex-start;
+        .wtctitle, .wtcslogan { .fs(26); }
+      }
     }
 
     .textos {
@@ -82,7 +89,7 @@
       flex-direction: column;
       gap: 2rem;
 
-      .wtc-title {
+      .wtctitle {
         font-family: "ABeeZee", sans-serif;
         font-weight: 400;
         .fs(32);
@@ -91,7 +98,7 @@
         line-height: 1.2;
       }
 
-      .wtc-slogan {
+      .wtcslogan {
         font-family: "Graphik", sans-serif;
         font-weight: 600;
         .fs(32);
@@ -101,7 +108,7 @@
     }
   }
 
-  .contenido-revelado {
+  .contenidorevelado {
     position: absolute;
     top: 0;
     left: 0;
@@ -121,11 +128,11 @@
       text-align: center;
     }
 
-    .bloque-texto-mar {
+    .bloquetextomar {
       color: #ffffff;
       width: 100%;
 
-      .titular-mar {
+      .titularmar {
         display: flex;
         align-items: flex-start;
         gap: 4rem;
@@ -152,7 +159,7 @@
           }
         }
 
-        .frases-column {
+        .frasescolumn {
           width: 100%;
 
           @media (max-width: 768px) {
@@ -161,7 +168,7 @@
             align-items: center;
           }
 
-          .frases-wrapper {
+          .fraseswrapper {
             position: relative;
 
             @media (max-width: 768px) {
@@ -169,7 +176,7 @@
               width: 100%;
             }
 
-            .main-text {
+            .maintext {
               font-family: "Graphik", sans-serif;
               .fs(64);
               font-weight: 300;
@@ -193,19 +200,19 @@
             }
           }
 
-          .progress-container {
+          .progresscontainer {
             display: none;
 
             @media (max-width: 768px) {
               display: block;
-              width: 100%; // Cambiado a 100% o un ancho mayor para visibilidad
+              width: 100%;
               max-width: 25rem;
               height: 2px;
               background: rgba(255, 255, 255, 0.3);
               margin: 3rem auto;
               overflow: hidden;
 
-              .progress-bar {
+              .progressbar {
                 width: 0%;
                 height: 100%;
                 background: #fff;
@@ -213,12 +220,12 @@
             }
           }
 
-          .info-adicional-movil {
+          .infoadicionalmovil {
             @media (max-width: 768px) {
               margin-top: 2rem;
             }
 
-            .descripcion-mar {
+            .descripcionmar {
               font-family: "Graphik", sans-serif;
               .fs(25);
               line-height: 1.5;
@@ -233,7 +240,7 @@
               }
             }
 
-            .botonsolicitar-blanco {
+            .botonsolicitarblanco {
               display: inline-flex;
               align-items: center;
               justify-content: center;
@@ -247,7 +254,7 @@
               transition: background-color 0.3s ease;
               cursor: pointer;
 
-              .contenedor-texto {
+              .contenedortexto {
                 display: flex;
                 flex-direction: column;
                 align-items: center;
@@ -269,7 +276,7 @@
               &:hover {
                 color: #fff;
                 background-color: #1e4db2;
-                .contenedor-texto {
+                .contenedortexto {
                   transform: translateY(-4.4rem);
                 }
               }
@@ -280,18 +287,18 @@
     }
   }
 
-  &.is-animated {
-    .capablanca-animada {
+  &.isanimated {
+    .capablancaanimada {
       transform: scale(10);
       opacity: 0;
     }
 
-    .contenedor-info-seo {
+    .contenedorinfoseo {
       opacity: 0;
       display: none;
     }
 
-    .contenido-revelado {
+    .contenidorevelado {
       opacity: 1;
       pointer-events: auto;
     }

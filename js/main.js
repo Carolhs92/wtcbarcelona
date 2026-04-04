@@ -1,34 +1,49 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // --- HERO SWIPER ---
+  // --- MÓDULO HERO (SLIDER) ---
   const heroSection = document.querySelector(".mdlherodesktop");
   if (heroSection) {
     const swiperContainer = heroSection.querySelector(".swiper");
-    new Swiper(swiperContainer, {
-      loop: true,
-      speed: 800,
-      autoplay: { delay: 5000, disableOnInteraction: false },
-      navigation: {
-        nextEl: heroSection.querySelector(".swiper-button-next"),
-        prevEl: heroSection.querySelector(".swiper-button-prev"),
-      },
-    });
+    const slides = swiperContainer.querySelectorAll(".swiperslide");
+
+    if (slides.length > 1) {
+      new Swiper(swiperContainer, {
+        wrapperClass: "swiperwrapper",
+        slideClass: "swiperslide",
+        loop: true,
+        speed: 800,
+        autoplay: { delay: 5000, disableOnInteraction: false },
+        navigation: {
+          nextEl: heroSection.querySelector(".swiperbuttonnext"),
+          prevEl: heroSection.querySelector(".swiperbuttonprev"),
+        },
+      });
+    } else {
+      const arrows = heroSection.querySelector(".flechasnavegacion");
+      if (arrows) arrows.style.display = "none";
+    }
   }
 
-  // --- SEO SCROLLYTELLING ---
+  // --- MÓDULO SEO SCROLLYTELLING ---
   const seoSection = document.querySelector(".mdlseodesktop");
   let animacionIniciada = false;
 
   if (seoSection) {
+    const esMovil = window.innerWidth <= 768;
+    const threshValue = esMovil ? 0.1 : 0.9;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && !animacionIniciada) {
-            seoSection.classList.add("is-animated");
-            animacionIniciada = true;
+          if (entry.intersectionRatio > threshValue && !animacionIniciada) {
+            // Espera de 1.5 segundos (la mitad)
+            setTimeout(() => {
+              seoSection.classList.add("isanimated");
+              animacionIniciada = true;
+            }, 1500);
           }
         });
       },
-      { threshold: 0.1 },
+      { threshold: [0, 0.1, 0.9] },
     );
 
     observer.observe(seoSection);
@@ -39,19 +54,17 @@ document.addEventListener("DOMContentLoaded", () => {
         const totalHeight = seoSection.offsetHeight;
         const viewportHeight = window.innerHeight;
 
-        // Calculamos el progreso del scroll dentro de la sección
-        // rect.top va de 0 (cuando llega al top) a -(totalHeight - viewportHeight)
         let progress = -rect.top / (totalHeight - viewportHeight);
         progress = Math.max(0, Math.min(1, progress));
 
-        updateScrollytelling(progress);
+        updateScrollytelling(seoSection, progress);
       }
     });
   }
 
-  function updateScrollytelling(progress) {
-    const bar = document.querySelector(".progress-bar");
-    const phrases = document.querySelectorAll(".frases-wrapper .main-text");
+  function updateScrollytelling(section, progress) {
+    const bar = section.querySelector(".progressbar");
+    const phrases = section.querySelectorAll(".fraseswrapper .maintext");
 
     if (bar) {
       bar.style.width = `${progress * 100}%`;

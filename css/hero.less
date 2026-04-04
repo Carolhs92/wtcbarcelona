@@ -11,12 +11,30 @@
   .swiper {
     width: 100%;
     height: 100%;
+    position: relative;
+    overflow: hidden;
+    list-style: none;
+    padding: 0;
+    z-index: 1;
+    display: block;
   }
 
-  .swiper-slide {
+  .swiperwrapper {
     position: relative;
     width: 100%;
     height: 100%;
+    z-index: 1;
+    display: flex;
+    transition-property: transform;
+    box-sizing: content-box;
+  }
+
+  .swiperslide {
+    flex-shrink: 0;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition-property: transform;
 
     img {
       position: absolute;
@@ -29,7 +47,6 @@
     }
   }
 
-  // --- DISEÑO DESKTOP ---
   .bloquetitulo {
     position: absolute;
     top: 32.8rem;
@@ -82,7 +99,7 @@
       transition: background-color 0.3s ease;
       cursor: pointer;
 
-      .contenedor-texto {
+      .contenedortexto {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -104,7 +121,7 @@
 
       &:hover {
         background-color: lighten(@blauprofund, 30%);
-        .contenedor-texto {
+        .contenedortexto {
           transform: translateY(-4.4rem);
         }
       }
@@ -119,8 +136,8 @@
     display: flex;
     gap: 1rem;
 
-    .swiper-button-prev,
-    .swiper-button-next {
+    .swiperbuttonprev,
+    .swiperbuttonnext {
       position: static;
       width: 4rem;
       height: 4rem;
@@ -141,15 +158,14 @@
       }
     }
 
-    .swiper-button-prev {
+    .swiperbuttonprev {
       background-image: url("../img/arrowLeft.svg");
     }
-    .swiper-button-next {
+    .swiperbuttonnext {
       background-image: url("../img/arrowRight.svg");
     }
   }
 
-  // --- DISEÑO RESPONSIVE MÓVIL ---
   @media (max-width: 768px) {
     height: 100vh;
 
@@ -157,7 +173,7 @@
       top: auto;
       bottom: 35rem;
       left: 2.5rem;
-      width: calc(100% - 5rem);
+      width: ~"calc(100% - 5rem)";
 
       h1 {
         .fs(48);
@@ -174,7 +190,7 @@
       bottom: 12rem;
       text-align: left;
       align-items: flex-start;
-      max-width: calc(100% - 5rem);
+      max-width: ~"calc(100% - 5rem)";
 
       p {
         .fs(16);
